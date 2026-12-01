@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario Académico 2027 | Universidad Autónoma Tomás Frías</title>
+<meta name="description" content="Plataforma oficial del Calendario Académico 2027 de la UATF. Consulta fechas de clases, matrículas, becas y admisión.">
+<meta property="og:title" content="Calendario Académico 2027 — UATF">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#192F50">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#192F50;
+  --navy-2:#0F1E36;
+  --red:#C51D34;
+  --green:#27854A;
+  --sky:#38BDF8;
+  --yellow:#EAB308;
+  --purple:#8B5CF6;   /* Trámites */
+  --teal:#0D9488;     /* Actividades */
+  --maroon:#800020;   /* Admisión (Bordo) */
+  --gold:#B58B48;
+  
+  --white:#FFFFFF;
+  --gray:#F3F5F8;
+  --gray-2:#E3E7EE;
+  --text:#1F2937;
+  --text-soft:#5B6678;
+  --shadow:0 8px 28px rgba(15,30,54,.08);
+  --shadow-lg:0 20px 60px rgba(15,30,54,.14);
+  --radius:14px;
+  --radius-sm:10px;
+  --ff-title:'Playfair Display',Georgia,serif;
+  --ff-body:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+
+  --header-h:64px;
+  --sidebar-w:260px;
+  --sidebar-w-collapsed:72px;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+html,body{height:100%}
+body{
+  font-family:var(--ff-body);color:var(--text);background:var(--gray);
+  line-height:1.6;overflow-x:hidden;font-size:16px;
+  -webkit-text-size-adjust:100%;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3,h4{font-family:var(--ff-title);color:var(--navy);line-height:1.15;font-weight:700}
+
+/* ============ LAYOUT ============ */
+.app{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) 1fr;
+  grid-template-rows:var(--header-h) 1fr;
+  grid-template-areas:"header header" "sidebar main";
+  min-height:100vh;
+  transition:grid-template-columns var(--transition);
+}
+.app.collapsed{grid-template-columns:var(--sidebar-w-collapsed) 1fr}
+
+/* ============ HEADER ============ */
+.site-header{
+  grid-area:header;position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--gray-2);
+  box-shadow:0 2px 14px rgba(15,30,54,.06);
+  display:flex;align-items:center;height:var(--header-h);
+}
+.header-inner{
+  width:100%;padding:.5rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0;flex:1}
+.brand-shield{
+  width:42px;height:42px;flex-shrink:0;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  display:grid;place-items:center;color:var(--gold);
+  font-family:var(--ff-title);font-weight:900;font-size:1.05rem;
+  box-shadow:0 4px 14px rgba(25,47,80,.25);
+  overflow:hidden;
+}
+.brand-shield img{width:100%;height:100%;object-fit:contain;padding:2px;}
+.brand-text{min-width:0;flex:1}
+.brand-text strong{
+  display:block;font-family:var(--ff-title);color:var(--navy);
+  font-size:.92rem;letter-spacing:.3px;line-height:1.1;
+  white-space:normal;word-wrap:break-word;
+}
+.brand-text span{display:block;font-size:.66rem;color:var(--text-soft);letter-spacing:.6px;text-transform:uppercase;margin-top:2px}
+
+.header-actions{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.icon-btn{
+  width:42px;height:42px;border-radius:10px;display:grid;place-items:center;
+  background:var(--gray);color:var(--navy);
+  transition:background var(--transition),transform var(--transition);
+}
+.icon-btn:hover,.icon-btn:focus-visible{background:var(--gray-2);transform:translateY(-1px)}
+
+/* ============ SIDEBAR ============ */
+.sidebar{
+  grid-area:sidebar;background:#fff;border-right:1px solid var(--gray-2);
+  position:sticky;top:var(--header-h);
+  height:calc(100vh - var(--header-h));
+  overflow-y:auto;overflow-x:hidden;z-index:50;
+  transition:width var(--transition);
+  display:flex;flex-direction:column;
+}
+.sidebar-inner{padding:.9rem .6rem;display:flex;flex-direction:column;gap:.15rem;flex:1}
+.nav-label{
+  font-size:.62rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--text-soft);
+  padding:.5rem .8rem .35rem;opacity:1;transition:opacity var(--transition);
+}
+.nav-link{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.7rem .8rem;border-radius:10px;
+  font-size:.84rem;font-weight:600;color:var(--navy);
+  letter-spacing:.2px;position:relative;
+  transition:background var(--transition),color var(--transition);
+  min-height:44px;white-space:nowrap;overflow:hidden;
+}
+.nav-link svg{flex-shrink:0;width:20px;height:20px}
+.nav-link .label{transition:opacity var(--transition),width var(--transition)}
+.nav-link:hover,.nav-link:focus-visible{background:var(--gray)}
+.nav-link.active{
+  background:linear-gradient(90deg,rgba(25,47,80,.10),rgba(25,47,80,.03));
+  color:var(--navy);
+}
+.nav-link.active::before{
+  content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;
+  background:var(--red);border-radius:0 3px 3px 0;
+}
+.sidebar-footer{
+  padding:.8rem;border-top:1px solid var(--gray-2);
+  font-size:.66rem;color:var(--text-soft);text-align:center;letter-spacing:.3px;
+}
+.collapse-btn{
+  display:none;align-items:center;justify-content:center;gap:.5rem;
+  padding:.6rem .8rem;margin:.6rem;border-radius:10px;background:var(--gray);
+  color:var(--navy);font-size:.75rem;font-weight:600;
+  transition:background var(--transition);
+}
+.collapse-btn:hover{background:var(--gray-2)}
+.collapse-btn svg{transition:transform var(--transition)}
+.app.collapsed .nav-link .label,
+.app.collapsed .nav-label{opacity:0;width:0;pointer-events:none}
+.app.collapsed .collapse-btn svg{transform:rotate(180deg)}
+.app.collapsed .sidebar-footer{opacity:0}
+@media (min-width:1024px){.collapse-btn{display:flex}}
+
+/* ============ MAIN ============ */
+.main{grid-area:main;padding:1.2rem;overflow-x:hidden;min-width:0}
+.view{display:none;animation:fadeUp .35s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ HERO / INICIO ============ */
+.hero-welcome{
+  border-radius:18px;overflow:hidden;
+  box-shadow:var(--shadow-lg);margin-bottom:2rem;background:#fff;
+}
+.hero-img-container{
+  width:100%;height:clamp(200px, 30vw, 320px);
+  background:var(--navy);background-image:var(--hero-img);
+  background-size:cover;background-position:center;
+  position:relative;
+}
+.hero-img-container::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(transparent 60%, rgba(15,30,54,0.4));
+}
+.hero-text-container{
+  padding:2rem 1.5rem;background:var(--navy);color:#fff;
+}
+.hero-eyebrow{
+  display:inline-block;font-size:.68rem;letter-spacing:3px;
+  text-transform:uppercase;font-weight:600;color:var(--gold);
+  margin-bottom:.8rem;
+}
+.hero-welcome h1{
+  color:#fff;font-size:clamp(1.6rem,4vw,2.4rem);
+  font-weight:700;line-height:1.2;margin-bottom:.5rem;
+}
+.hero-welcome h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{
+  font-size:clamp(.85rem,2vw,1rem);color:rgba(255,255,255,.9);
+  max-width:650px;margin-bottom:1.5rem;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.85rem 1.6rem;border-radius:99px;font-weight:600;
+  font-size:.82rem;letter-spacing:.5px;text-transform:uppercase;
+  transition:transform var(--transition),box-shadow var(--transition),background var(--transition);
+  min-height:46px;
+}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(197,29,52,.35)}
+.btn-primary:hover,.btn-primary:focus-visible{
+  transform:translateY(-2px);box-shadow:0 14px 38px rgba(197,29,52,.45);
+}
+
+/* ============ FAQ ============ */
+.faq-section{margin-bottom:2.5rem;}
+.faq-title{
+  font-family:var(--ff-body);font-size:1.1rem;font-weight:700;
+  color:var(--navy);margin-bottom:1rem;
+}
+.faq-grid{
+  display:grid;gap:.8rem;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+}
+.faq-btn{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#fff;border-radius:12px;padding:1rem 1.2rem;
+  border:1.5px solid var(--gray-2);color:var(--navy);
+  font-size:.9rem;font-weight:600;text-align:left;
+  transition:all var(--transition);box-shadow:var(--shadow);
+}
+.faq-btn:hover,.faq-btn:focus-visible{
+  border-color:var(--red);transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(197,29,52,.12);
+}
+.faq-btn .arrow{
+  width:28px;height:28px;border-radius:50%;background:var(--gray);
+  display:grid;place-items:center;color:var(--navy);flex-shrink:0;
+  transition:background var(--transition),color var(--transition);
+}
+.faq-btn:hover .arrow{background:var(--red);color:#fff}
+
+/* ============ SECTION HEAD ============ */
+.section-head{max-width:820px;margin-bottom:1.4rem}
+.section-head .kicker{
+  display:inline-block;font-size:.68rem;letter-spacing:3px;
+  text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:.5rem}
+.section-head p{color:var(--text-soft);font-size:.92rem}
+
+/* ============ LISTADOS ============ */
+.info-block{
+  background:#fff;border-radius:var(--radius);padding:1.2rem;
+  box-shadow:var(--shadow);border-left:4px solid var(--navy);
+  margin-bottom:1rem;
+}
+.info-block h3{
+  font-size:1.05rem;color:var(--navy);margin-bottom:.7rem;
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+}
+.info-block h3 .tag-mini{
+  font-family:var(--ff-body);font-size:.6rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;
+  background:var(--gray);color:var(--text-soft);
+}
+.info-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.info-list li{
+  display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:start;
+  padding:.75rem 0;border-bottom:1px dashed var(--gray-2);font-size:.84rem;
+}
+.info-list li:last-child{border-bottom:none}
+.info-list li .info-title{
+  color:var(--navy);font-weight:600;display:block;line-height:1.35;
+  word-wrap:break-word;overflow-wrap:anywhere;
+}
+.info-list li .info-desc{
+  display:block;font-size:.72rem;color:var(--text-soft);
+  margin-top:.15rem;line-height:1.4;
+}
+.info-list li .info-date{
+  color:var(--red);font-weight:600;font-size:.74rem;
+  white-space:normal;text-align:right;padding-top:.15rem;
+  min-width:0;overflow-wrap:anywhere;
+}
+
+/* ============ CALENDARIO MENSUAL ============ */
+.filter-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.chip{
+  padding:.45rem .85rem;border-radius:99px;font-size:.72rem;font-weight:600;
+  background:#fff;border:1.5px solid var(--gray-2);color:var(--navy);
+  transition:all var(--transition);min-height:34px;letter-spacing:.3px;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--navy)}
+.chip.active{color:#fff;border-color:transparent}
+
+/* Colores de los filtros activos */
+.chip[data-filter="all"].active{background:var(--navy);}
+.chip[data-filter="student"].active{background:var(--green);}
+.chip[data-filter="becas"].active{background:var(--sky); color:var(--navy);}
+.chip[data-filter="matriculas"].active{background:var(--yellow); color:var(--navy);}
+.chip[data-filter="feriados"].active{background:var(--red);}
+.chip[data-filter="staff"].active{background:var(--navy-2);}
+.chip[data-filter="tramites"].active{background:var(--purple);}
+.chip[data-filter="actividades"].active{background:var(--teal);}
+.chip[data-filter="admision"].active{background:var(--maroon);} /* NUEVO BOTÓN BORDO */
+
+.calendar-layout{
+  display:grid;
+  gap:1.5rem;
+  grid-template-columns:minmax(0, 1fr);
+}
+@media (min-width:1100px){
+  .calendar-layout{
+    grid-template-columns:minmax(0, 6.5fr) minmax(0, 3.5fr);
+    align-items:start;
+  }
+}
+
+.calendar-card{
+  background:#fff;border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:.9rem;width:100%;
+  min-width:0;
+}
+@media (min-width:640px){.calendar-card{padding:1.2rem}}
+
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+.cal-toolbar h3{font-size:1.02rem;text-align:center;flex:1;text-transform:capitalize;min-width:0}
+.cal-nav-btn{
+  width:40px;height:40px;border-radius:10px;background:var(--navy);
+  color:#fff;display:grid;place-items:center;flex-shrink:0;
+  transition:background var(--transition),transform var(--transition);
+}
+.cal-nav-btn:hover,.cal-nav-btn:focus-visible{background:var(--red);transform:scale(1.05)}
+
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%}
+.cal-grid .dow{
+  text-align:center;font-size:.62rem;font-weight:700;letter-spacing:.5px;
+  color:var(--text-soft);padding:.25rem 0;text-transform:uppercase;
+}
+.cal-day{
+  position:relative;min-height:64px;border-radius:8px;background:#fff;
+  padding:4px;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:space-between;
+  border:1.5px solid var(--gray-2);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
+  cursor:pointer;text-align:left;overflow:hidden;width:100%;min-width:0;
+}
+@media (min-width:768px){.cal-day{min-height:78px}}
+.cal-day.empty{pointer-events:none;opacity:0;background:transparent;border-color:transparent}
+.cal-day:hover,.cal-day:focus-visible{
+  transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,30,54,.1);
+  border-color:rgba(25,47,80,.3);z-index:2;
+}
+
+/* Fondos suaves de celdas */
+.cal-day.bg-student{background:rgba(39,133,74,.05)}
+.cal-day.bg-becas{background:rgba(56,189,248,.08)}
+.cal-day.bg-matriculas{background:rgba(234,179,8,.08)}
+.cal-day.bg-feriados{background:rgba(197,29,52,.08)}
+.cal-day.bg-other{background:rgba(25,47,80,.04)}
+.cal-day.bg-tramites{background:rgba(139,92,246,.08)}
+.cal-day.bg-actividades{background:rgba(13,148,136,.08)}
+.cal-day.bg-admision{background:rgba(128,0,32,.05)} /* Fondo sutil Bordo */
+
+.cal-day .num{
+  font-size:.8rem;font-weight:600;color:var(--text);
+  line-height:1;padding:2px 4px;border-radius:6px;z-index:1;
+}
+.cal-day.weekend .num{color:var(--red)}
+.cal-day.today .num{background:var(--red);color:#fff}
+.cal-day.selected{background:var(--navy)!important;border-color:var(--navy)}
+.cal-day.selected .num{color:#fff;background:rgba(255,255,255,.15)}
+
+.cal-day .indicators{
+  display:flex;gap:3px;width:100%;justify-content:center;margin-top:auto;padding-bottom:2px;
+}
+.cal-day .ind-bar{width:6px;height:6px;border-radius:50%;}
+
+.ind-bar.c-student{background:var(--green)}
+.ind-bar.c-becas{background:var(--sky)}
+.ind-bar.c-matriculas{background:var(--yellow)}
+.ind-bar.c-feriados{background:var(--red)}
+.ind-bar.c-other{background:var(--navy)}
+.ind-bar.c-recesos{background:var(--navy)}
+.ind-bar.c-staff{background:var(--navy-2)}
+.ind-bar.c-tramites{background:var(--purple)}
+.ind-bar.c-actividades{background:var(--teal)}
+.ind-bar.c-admision{background:var(--maroon)} /* Indicador Bordo */
+
+.cal-day.feriado .num{color:var(--red);font-weight:800}
+
+@media (max-width:767px){
+  .cal-day{min-height:52px;padding:3px 2px}
+  .cal-day .num{font-size:.75rem}
+  .cal-day .ind-bar{width:5px;height:5px}
+}
+
+.cal-legend{
+  display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.9rem;
+  padding-top:.8rem;border-top:1px solid var(--gray-2);
+  font-size:.66rem;color:var(--text-soft);
+}
+.cal-legend span{display:inline-flex;align-items:center;gap:.35rem;font-weight:600}
+.cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* ============ SIDEBAR DERECHO ============ */
+.cal-sidebar{display:flex;flex-direction:column;gap:1.2rem;min-width:0;}
+.carousel-container{
+  position:relative;width:100%;border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  aspect-ratio:4/3;background:var(--navy);
+}
+.carousel-track{display:flex;width:100%;height:100%;transition:transform .45s ease;}
+.carousel-slide{min-width:100%;height:100%;background-size:cover;background-position:center;}
+.carousel-controls{
+  position:absolute;bottom:.6rem;left:0;right:0;
+  display:flex;justify-content:center;gap:.5rem;z-index:2;
+}
+.carousel-dot{
+  width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);
+  transition:background var(--transition),transform var(--transition);
+  cursor:pointer;border:none;padding:0;
+}
+.carousel-dot.active{background:#fff;transform:scale(1.2)}
+.carousel-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;background:rgba(15,30,54,.5);
+  color:#fff;display:grid;place-items:center;z-index:2;
+  transition:background var(--transition);cursor:pointer;border:none;
+}
+.carousel-arrow:hover{background:rgba(15,30,54,.8)}
+.carousel-arrow.prev{left:.5rem}
+.carousel-arrow.next{right:.5rem}
+
+.phrase-card{
+  background:var(--navy);color:#fff;border-radius:var(--radius);
+  padding:1.5rem 1.2rem;box-shadow:var(--shadow);
+  border-left:4px solid var(--gold);
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:100px;
+}
+.phrase-card p{
+  font-family:var(--ff-title);font-style:italic;
+  font-size:1rem;line-height:1.4;color:#fff;
+}
+.phrase-card small{
+  display:block;font-family:var(--ff-body);font-style:normal;
+  font-size:.68rem;color:var(--gold);letter-spacing:2px;
+  text-transform:uppercase;margin-top:.6rem;font-weight:600;
+}
+
+/* ============ VENTANA EMERGENTE (MODAL) ============ */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,30,54,.6);
+  backdrop-filter:blur(4px);z-index:2000;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-backdrop.open{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:560px;width:100%;
+  max-height:85vh;display:flex;flex-direction:column;
+  position:relative;animation:scaleIn .3s ease;
+  box-shadow:0 24px 60px rgba(15,30,54,.3);
+}
+@keyframes scaleIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
+
+.modal-header{
+  background:var(--navy);color:#fff;padding:1.2rem 1.5rem;
+  border-radius:var(--radius) var(--radius) 0 0;
+  position:relative;flex-shrink:0;
+}
+.modal-header h3{color:#fff;font-size:1.25rem;margin-bottom:.2rem;padding-right:2.5rem;}
+.modal-header .modal-date{
+  font-size:.75rem;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;width:34px;height:34px;
+  border-radius:50%;background:rgba(255,255,255,.15);color:#fff;
+  display:grid;place-items:center;font-size:1rem;
+  transition:background var(--transition);
+}
+.modal-close:hover{background:rgba(255,255,255,.3)}
+
+.modal-body{padding:1.2rem 1.5rem;overflow-y:auto;flex:1;}
+.modal-act-item{
+  background:var(--gray);border-radius:10px;padding:1rem;
+  margin-bottom:.8rem;border-left:4px solid var(--navy);
+  position:relative;
+}
+.modal-act-item:last-child{margin-bottom:0}
+.modal-act-item .ma-cat{
+  display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.8px;
+  text-transform:uppercase;padding:.15rem .5rem;border-radius:4px;
+  margin-bottom:.4rem;color:#fff;
+}
+.ma-cat.c-student{background:var(--green)}
+.ma-cat.c-becas{background:var(--sky); color:var(--navy);}
+.ma-cat.c-matriculas{background:var(--yellow); color:var(--navy);}
+.ma-cat.c-feriados{background:var(--red)}
+.ma-cat.c-other{background:var(--navy)}
+.ma-cat.c-recesos{background:var(--navy)}
+.ma-cat.c-staff{background:var(--navy-2)}
+.ma-cat.c-tramites{background:var(--purple)}
+.ma-cat.c-actividades{background:var(--teal)}
+.ma-cat.c-admision{background:var(--maroon)}
+
+.modal-act-item h4{
+  font-family:var(--ff-body);font-size:.92rem;color:var(--navy);
+  margin-bottom:.3rem;font-weight:700;
+}
+.modal-act-item .ma-time{
+  display:inline-block;font-size:.72rem;color:var(--red);
+  font-weight:600;margin-bottom:.4rem;
+}
+.modal-act-item p{font-size:.82rem;color:var(--text-soft);line-height:1.5;}
+
+.modal-option-btn {
+  width: 100%; text-align: left; cursor: pointer;
+  transition: background .2s;
+}
+.modal-option-btn:hover {
+  background: #e5e7eb;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1023px){
+  .app{grid-template-columns:1fr;grid-template-areas:"header" "main";grid-template-rows:var(--header-h) 1fr;}
+  .sidebar{
+    position:fixed;top:var(--header-h);left:0;
+    width:280px;height:calc(100vh - var(--header-h));
+    transform:translateX(-100%);transition:transform var(--transition);
+    box-shadow:var(--shadow-lg);z-index:200;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .collapse-btn{display:none}
+  .sidebar-backdrop{
+    display:none;position:fixed;inset:0;top:var(--header-h);
+    background:rgba(15,30,54,.5);z-index:150;backdrop-filter:blur(2px);
+  }
+  .sidebar-backdrop.open{display:block;animation:fadeIn .2s ease}
+  .main{padding:1rem}
+  
+  .modal-backdrop{align-items:flex-end;padding:0}
+  .modal{border-radius:20px 20px 0 0;max-width:100%;max-height:90vh;animation:slideUp .3s ease;}
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .modal-header{border-radius:20px 20px 0 0}
+}
+
+@media (max-width:767px){
+  .info-list li{grid-template-columns:1fr;gap:.4rem;}
+  .info-list li .info-date{text-align:left;padding-top:0;}
+}
+
+.menu-btn{display:none}
+@media (max-width:1023px){.menu-btn{display:grid}}
+
+.hidden{display:none!important}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:2px}
+
+.site-footer{
+  margin-top:2rem;padding:1.2rem;border-top:1px solid var(--gray-2);
+  text-align:center;font-size:.72rem;color:var(--text-soft);
+}
+.site-footer strong{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:.6rem;min-width:0;flex:1">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a href="#" class="brand" data-nav="inicio">
+          <div class="brand-shield" id="headerLogo">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="brand-text">
+            <strong>Universidad Autónoma Tomás Frías</strong>
+            <span>Vicerrectorado · DSA</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="nav-label">Navegación</div>
+      <button class="nav-link active" data-nav="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="label">Inicio</span>
+      </button>
+      <button class="nav-link" data-nav="calendario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        <span class="label">Calendario académico</span>
+      </button>
+      <button class="nav-link" data-nav="becas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span class="label">Becas</span>
+      </button>
+      <button class="nav-link" data-nav="matriculas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        <span class="label">Matrículas</span>
+      </button>
+      <button class="nav-link" data-nav="admision">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        <span class="label">Admisión</span>
+      </button>
+      <button class="nav-link" data-nav="actividades">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="label">Actividades</span>
+      </button>
+    </div>
+    <button class="collapse-btn" id="collapseBtn" aria-label="Cerrar menú">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span id="collapseLabel">Cerrar menú</span>
+    </button>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- VISTA: INICIO -->
+    <section class="view active" id="view-inicio">
+      <div class="hero-welcome">
+        <div class="hero-img-container" id="welcomeHeroImg"></div>
+        <div class="hero-text-container">
+          <span class="hero-eyebrow" id="greeting">Bienvenidos a la gestión 2027</span>
+          <h1 id="welcome-title">Un nuevo año, nuevas oportunidades.</h1>
+          <p class="hero-desc">Consulta las fechas y actividades que acompañarán tu experiencia universitaria durante la gestión 2027.</p>
+          <button class="btn btn-primary" data-nav="calendario">
+            Explorar calendario
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <h2 class="faq-title">¿Qué estás buscando?</h2>
+        <div class="faq-grid" id="faqGrid"></div>
+      </div>
+
+      <footer class="site-footer">
+        <strong>Universidad Autónoma Tomás Frías</strong> · Calendario Académico Gestión 2027
+      </footer>
+    </section>
+
+    <!-- VISTA: CALENDARIO ACADÉMICO -->
+    <section class="view" id="view-calendario">
+      <div class="section-head">
+        <span class="kicker">Calendario</span>
+        <h2>Explora la gestión 2027</h2>
+        <p>Haz clic en un día para ver sus actividades detalladas.</p>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="calendar-card">
+          <div class="cal-toolbar">
+            <button class="cal-nav-btn" id="prevMonth">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h3 id="calMonthLabel">Enero 2027</h3>
+            <button class="cal-nav-btn" id="nextMonth">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          
+          <div class="cal-legend">
+            <span><i style="background:var(--navy)"></i>Todas</span>
+            <span><i style="background:var(--green)"></i>Estudiantes</span>
+            <span><i style="background:var(--sky)"></i>Becas</span>
+            <span><i style="background:var(--yellow)"></i>Matrículas</span>
+            <span><i style="background:var(--red)"></i>Feriados</span>
+            <span><i style="background:var(--navy-2)"></i>Docentes/Admin</span>
+            <span><i style="background:var(--purple)"></i>Trámites</span>
+            <span><i style="background:var(--teal)"></i>Actividades</span>
+            <span><i style="background:var(--maroon)"></i>Admisión</span>
+          </div>
+        </div>
+
+        <div class="cal-sidebar">
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">Todas</button>
+            <button class="chip" data-filter="student">Estudiantes</button>
+            <button class="chip" data-filter="becas">Becas</button>
+            <button class="chip" data-filter="matriculas">Matrículas</button>
+            <button class="chip" data-filter="feriados">Feriados</button>
+            <button class="chip" data-filter="staff">Docentes y administrativos</button>
+            <button class="chip" data-filter="tramites">Trámites</button>
+            <button class="chip" data-filter="actividades">Actividades</button>
+            <button class="chip" data-filter="admision">Admisión</button> <!-- BOTÓN AÑADIDO -->
+          </div>
+
+          <div class="carousel-container" id="carousel">
+            <div class="carousel-track" id="carouselTrack"></div>
+            <button class="carousel-arrow prev" id="carouselPrev" aria-label="Anterior">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-arrow next" id="carouselNext" aria-label="Siguiente">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <div class="carousel-controls" id="carouselDots"></div>
+          </div>
+
+          <div class="phrase-card">
+            <p>Siempre Autónoma, Por mi Patria Educaré.</p>
+            <small>Universidad Autónoma Tomás Frías</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA: BECAS -->
+    <section class="view" id="view-becas">
+      <div class="section-head">
+        <span class="kicker">Becas</span>
+        <h2>Convocatorias y postulaciones</h2>
+      </div>
+      <div id="becasContent"></div>
+    </section>
+
+    <!-- VISTA: MATRÍCULAS -->
+    <section class="view" id="view-matriculas">
+      <div class="section-head">
+        <span class="kicker">Matrículas</span>
+        <h2>Venta de matrícula, programación y trámites</h2>
+      </div>
+      <div id="matriculasContent"></div>
+    </section>
+
+    <!-- VISTA: ADMISIÓN -->
+    <section class="view" id="view-admision">
+      <div class="section-head">
+        <span class="kicker">Admisión</span>
+        <h2>PSA, preuniversitario y admisión especial</h2>
+      </div>
+      <div id="admisionContent"></div>
+    </section>
+
+    <!-- VISTA: ACTIVIDADES -->
+    <section class="view" id="view-actividades">
+      <div class="section-head">
+        <span class="kicker">Actividades</span>
+        <h2>Actividades académicas y conmemorativas</h2>
+      </div>
+      <div id="actividadesContent"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- MODAL DE ACTIVIDADES -->
+<div class="modal-backdrop" id="activityModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <h3 id="modalTitle">Actividades</h3>
+      <div class="modal-date" id="modalDate"></div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN DE IMÁGENES
+   ============================================================ */
+const CONFIG_IMAGENES = {
+  logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWTp1LqyqPmM5hAGKhLhwzZb7ul9QBd-0c1ZZRiOW6PQ&s=10",
+  hero: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCWk20OSKtxtsidGRHMR6bH0Fh-lWRFe-noLOqwaggALySl46qsPefsIJD&s=10",
+  carrusel: [
+    "https://elpotosi.net/img/contents/images_640/2019/06/25/nota77641_imagen69121.jpg",
+    "https://elpotosi.net/img/contents/images_640/2022/01/25/397b990e-90d1-414b-84c7-64a7bfe91115.jpg",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPI4pcZH3xGK06foIV4JxW4MU45X11QjsyvDKoAZ_i7tZSPRX6RNgnKa8&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv-fH297Y1om_nF5VffKGyrlS50qZv-8U0TI_SfM90BoQTalWKAYwRQH0&s=10"
+  ]
+};
+
+/* ============================================================
+   DATOS Y LÓGICA DE EVENTOS
+   ============================================================ */
+const EVENTS = [
+  // --- CONFORMACIÓN PLANTEL DOCENTE (staff) ---
+  { start:'2026-11-30', end:'2027-02-19', title:'Concurso de Méritos docentes interinos', desc:'Desarrollo del proceso de selección y admisión docente mediante Concurso de Méritos para docentes extraordinarios en calidad de interinos (1ra y 2da convocatoria).', group:'staff', type:'period' },
+  { start:'2026-11-30', end:'2027-02-19', title:'Concurso de Méritos docentes ordinarios', desc:'Presentación de solicitudes, publicación de convocatorias y desarrollo del Concurso de Méritos y Examen de Competencia para docentes ordinarios.', group:'staff', type:'period' },
+  { start:'2026-12-17', title:'Entrega nómina plantel docente 1/2027', desc:'Entrega de la nómina del plantel docente 1/2027.', group:'staff', type:'deadline' },
+  { start:'2027-02-26', title:'Presentación planta docente al Vicerrectorado (Ordinarios y Extraordinarios)', desc:'Presentación a Vicerrectorado de la planta docente para la gestión 2027, adjuntando la designación de asignaturas, horario general, individual y plan de estudios vigente. (Planta Docente, ordinarios y extraordinarios).', group:'staff', type:'deadline' },
+  { start:'2027-03-26', title:'Presentación planta docente al Vicerrectorado (Ordinarios Contratados)', desc:'Presentación a Vicerrectorado de la planta docente para la gestión 2027, adjuntando la designación de asignaturas, horario general, individual y plan de estudios vigente. (Planta docente, ordinarios contratados).', group:'staff', type:'deadline' },
+  { start:'2027-06-21', end:'2027-07-30', title:'Selección docente 2do semestre', desc:'Proceso de selección docente para el periodo 2/2027.', group:'staff', type:'period' },
+  { start:'2027-06-21', end:'2027-08-03', title:'Presentación nóminas y designaciones 2do semestre', desc:'Presentación de nóminas y designaciones docentes para el segundo semestre.', group:'staff', type:'period' },
+
+  // --- PLANIFICACIÓN, EVALUACIÓN E INFORMES (staff) ---
+  { start:'2027-01-19', title:'Calendario Académico Específico Unidad Académica', desc:'Presentación del calendario académico específico de cada unidad académica.', group:'staff', type:'single' },
+  { start:'2027-02-19', title:'Informes Gestión 2026', desc:'Presentación de informes de la gestión 2026: Decanos, directores de Carrera, Responsables Académicos, Coordinadores, Docentes Investigadores y Jefes de Departamentos.', group:'staff', type:'single' },
+  { start:'2027-05-01', end:'2027-05-31', title:'Evaluación desempeño docente (Semestral)', desc:'Evaluación al desempeño docente del sistema semestral.', group:'staff', type:'period' },
+  { start:'2027-09-01', end:'2027-09-30', title:'Evaluación desempeño docente (Anual)', desc:'Evaluación al desempeño docente del sistema anual.', group:'staff', type:'period' },
+  { start:'2027-11-22', end:'2028-01-21', title:'Evaluación docentes ordinarios contratados', desc:'Evaluación a docentes ordinarios contratados, gestión 2027.', group:'staff', type:'period' },
+
+  // --- BECAS (Celeste) ---
+  { start:'2027-01-18', title:'Convocatoria Beca Alimentación e Internado', desc:'Publicación de la Convocatoria a Beca Alimentación e Internado.', group:'becas', type:'single' },
+  { start:'2027-01-18', end:'2027-02-19', title:'Recepción solicitudes Beca Alimentación e Internado', desc:'Recepción de solicitudes a Beca Alimentación e Internado.', group:'becas', type:'period' },
+  { start:'2027-02-26', end:'2027-03-05', title:'Calificación Becas Alimentación e Internado', desc:'Calificación de Becas Alimentación e Internado.', group:'becas', type:'period' },
+  { start:'2027-03-12', title:'Entrega listas beneficiarios Beca Alimentación e Internado', desc:'Entrega de listas de beneficiarios a Beca Alimentación e Internado. Adjuntando el Informe de la Comisión, planilla obtenida del sistema informático, Dictamen Consejo de Carrera y Resolución de Consejo Facultativo.', group:'becas', type:'deadline' },
+  { start:'2027-01-18', title:'Convocatorias Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación', desc:'Publicación de Convocatorias para Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación.', group:'becas', type:'single' },
+  { start:'2027-01-19', end:'2027-02-15', title:'Presentación solicitudes Becas Auxiliar de Docencia, Investigación, Trabajo y Graduación', desc:'Presentación de solicitudes de postulación a las Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación.', group:'becas', type:'period' },
+  { start:'2027-02-16', end:'2027-02-19', title:'Evaluación solicitudes Becas Auxiliar de Docencia, Investigación, Trabajo y Graduación', desc:'Evaluación de las solicitudes presentadas a las Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación.', group:'becas', type:'period' },
+  { start:'2027-03-12', title:'Entrega nóminas beneficiarios Becas Auxiliar de Docencia, Investigación, Trabajo y Graduación', desc:'Entrega de las nóminas de beneficiarios a las Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación, adjuntando la documentación de respaldo (Dictamen de consejo de Carrera, Resolución Facultativa, Designaciones, tablas de calificación e informes), según circular a ser emitida por Vicerrectorado.', group:'becas', type:'deadline' },
+  { start:'2027-07-26', end:'2027-08-13', title:'Informe evaluación continuidad becas (Sistema Semestral)', desc:'Informe de evaluación a las distintas Becas respecto al desempeño académico, para la continuidad de la designación como beneficiario, en conformidad a la circular a ser emitida por Vicerrectorado. (Sistema Semestral).', group:'becas', type:'period' },
+  { start:'2027-08-16', end:'2027-08-25', title:'Informe evaluación continuidad becas (Sistema Anual)', desc:'Informe de evaluación a las distintas Becas respecto al desempeño académico, para la continuidad de la designación como beneficiario, en conformidad a la circular a ser emitida por Vicerrectorado. (Sistema Anual).', group:'becas', type:'period' },
+  { start:'2027-09-03', title:'Entrega nóminas nuevos beneficiarios becas', desc:'Entrega de las nóminas de nuevos beneficiarios a las distintas Becas (Después de la evaluación), exceptuando beca alimentación, sujeto a cronograma interno en coordinación con el Departamento de Bienestar Universitario.', group:'becas', type:'deadline' },
+  { start:'2027-08-18', end:'2026-08-25', title:'Convocatoria plazas vacantes becas', desc:'Convocatoria para plazas vacantes de becas estudiantiles.', group:'becas', type:'period' },
+
+  // --- MATRÍCULA (Amarillo) ---
+  { start:'2027-01-13', end:'2027-03-05', title:'Venta de matrícula universitaria 1/2027', desc:'Venta de matrícula universitaria del primer periodo.', group:'matriculas', type:'period' },
+  { start:'2027-07-01', end:'2027-08-13', title:'Venta de matrícula universitaria 2/2027', desc:'Venta de matrícula universitaria del segundo periodo.', group:'matriculas', type:'period' },
+  { start:'2027-03-08', end:'2027-03-19', title:'Matrícula ampliada 1/2027 (+50%)', desc:'Venta de matrícula universitaria ampliada con recargo del 50%.', group:'matriculas', type:'period' },
+  { start:'2027-03-22', end:'2027-03-30', title:'Matrícula ampliada 1/2027 (+100%)', desc:'Venta de matrícula universitaria ampliada con recargo del 100%.', group:'matriculas', type:'period' },
+  { start:'2027-08-16', end:'2027-08-24', title:'Matrícula ampliada 2/2027 (+50%)', desc:'Venta de matrícula universitaria ampliada con recargo del 50%.', group:'matriculas', type:'period' },
+  { start:'2027-08-25', end:'2027-08-31', title:'Matrícula ampliada 2/2027 (+100%)', desc:'Venta de matrícula universitaria ampliada con recargo del 100%.', group:'matriculas', type:'period' },
+
+  // --- TRÁMITES (Violeta) ---
+  { start:'2027-01-14', end:'2027-03-31', title:'Trámites académicos 1/2027', desc:'Traspasos de universidad, Suspensión de Estudios, Readmisión de Estudios, Transferencia de Carrera (Central – Sede - Central), Cambios de carrera.', group:'tramites', type:'period' },
+  { start:'2027-07-05', end:'2027-08-31', title:'Trámites académicos 2/2027', desc:'Traspasos de universidad, Suspensión de Estudios, Readmisión de Estudios, Transferencia de Carrera (Central – Sede - Central), Cambios de carrera.', group:'tramites', type:'period' },
+
+  // --- ADMISIÓN (Bordo) ---
+  // PRIMER SEMESTRE Y SISTEMA ANUAL
+  { start:'2026-11-17', end:'2026-12-09', title:'Inscripciones 1ra PSA (1er semestre)', desc:'Inscripciones a la primera Prueba de Suficiencia Académica para el primer semestre y sistema anual.', group:'admision', type:'period' },
+  { start:'2026-12-10', title:'Aplicación 1ra PSA (1er semestre)', desc:'Aplicación de la primera Prueba de Suficiencia Académica.', group:'admision', type:'single' },
+  { start:'2027-02-01', end:'2027-02-25', title:'Inscripciones 2da PSA (1er semestre)', desc:'Inscripciones a la segunda Prueba de Suficiencia Académica para el primer semestre y sistema anual.', group:'admision', type:'period' },
+  { start:'2027-02-26', title:'Aplicación 2da PSA (1er semestre)', desc:'Aplicación de la segunda Prueba de Suficiencia Académica.', group:'admision', type:'single' },
+  
+  // SEGUNDO SEMESTRE
+  { start:'2027-06-14', end:'2027-07-07', title:'Inscripciones 1ra PSA (2do semestre)', desc:'Inscripciones a la primera Prueba de Suficiencia Académica para el segundo semestre.', group:'admision', type:'period' },
+  { start:'2027-07-08', title:'Aplicación 1ra PSA (2do semestre)', desc:'Aplicación de la primera Prueba de Suficiencia Académica.', group:'admision', type:'single' },
+  { start:'2027-07-09', end:'2027-08-11', title:'Inscripciones 2da PSA (2do semestre)', desc:'Inscripciones a la segunda Prueba de Suficiencia Académica para el segundo semestre.', group:'admision', type:'period' },
+  { start:'2027-08-12', title:'Aplicación 2da PSA (2do semestre)', desc:'Aplicación de la segunda Prueba de Suficiencia Académica.', group:'admision', type:'single' },
+
+  // CURSO PREUNIVERSITARIO
+  { start:'2027-01-14', end:'2027-01-21', title:'Inscripciones Curso Preuniversitario', desc:'Inscripciones al Curso Preuniversitario.', group:'admision', type:'period' },
+  { start:'2027-01-25', end:'2027-02-18', title:'Desarrollo Curso Preuniversitario', desc:'Clases del Curso Preuniversitario 2027.', group:'admision', type:'period' },
+  { start:'2027-02-19', title:'Presentación de Resultados Curso Preuniversitario', desc:'Presentación de resultados del Curso Preuniversitario.', group:'admision', type:'single' },
+
+  // ADMISIÓN ESPECIAL - PERIODO 1/2027
+  { start:'2026-11-25', title:'Publicación convocatoria Admisión Especial 1/2027', desc:'Publicación de la convocatoria de admisión especial periodo 1/2027.', group:'admision', type:'single' },
+  { start:'2026-11-25', end:'2027-01-15', title:'Recepción folders Admisión Especial 1/2027', desc:'Recepción de folders y solicitudes de admisión especial 1/2027.', group:'admision', type:'period' },
+  { start:'2027-01-18', end:'2027-01-21', title:'Envío folders a Carreras (Admisión Especial 1/2027)', desc:'Envío de folders a las Carreras para su evaluación.', group:'admision', type:'period' },
+  { start:'2027-01-29', title:'Entrega nóminas admitidos Admisión Especial 1/2027', desc:'Fecha límite de entrega de nóminas de postulantes admitidos a la DSA.', group:'admision', type:'deadline' },
+
+  // ADMISIÓN ESPECIAL - PERIODO 2/2027
+  { start:'2027-06-14', title:'Publicación convocatoria Admisión Especial 2/2027', desc:'Publicación de la convocatoria de admisión especial periodo 2/2027.', group:'admision', type:'single' },
+  { start:'2027-06-22', end:'2027-07-08', title:'Recepción folders Admisión Especial 2/2027', desc:'Recepción de folders y solicitudes de admisión especial 2/2027.', group:'admision', type:'period' },
+  { start:'2027-07-26', end:'2027-07-30', title:'Envío folders a Carreras (Admisión Especial 2/2027)', desc:'Envío de folders a las Carreras para su evaluación.', group:'admision', type:'period' },
+  { start:'2027-08-13', title:'Entrega nóminas admitidos Admisión Especial 2/2027', desc:'Fecha límite de entrega de nóminas de postulantes admitidos a la DSA.', group:'admision', type:'deadline' },
+
+  // --- ACTIVIDADES ACADÉMICAS (Teal) ---
+  { start:'2027-01-13', end:'2027-03-31', title:'Programación de asignaturas 1/2027', desc:'Programación de asignaturas del primer semestre.', group:'actividades', type:'period' },
+  { start:'2027-07-01', end:'2027-08-31', title:'Programación de asignaturas 2/2027', desc:'Programación de asignaturas del segundo semestre.', group:'actividades', type:'period' },
+  { start:'2027-02-17', title:'Publicación de horarios', desc:'Publicación en vitrinas y página web de los horarios de las asignaturas de las Unidades Académicas.', group:'actividades', type:'deadline' },
+  { start:'2027-03-29', end:'2027-04-30', title:'Apertura/cierre sistema – 1er Parcial (Semestral)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del primer parcial (sistema semestral).', group:'actividades', type:'period' },
+  { start:'2027-05-24', end:'2027-06-18', title:'Apertura/cierre sistema – 2do Parcial (Semestral)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del segundo parcial (sistema semestral).', group:'actividades', type:'period' },
+  { start:'2027-06-28', end:'2027-07-08', title:'Apertura/cierre sistema – 3er Parcial y Finales (Semestral)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del tercer parcial, finales y 2da instancia (sistema semestral).', group:'actividades', type:'period' },
+  { start:'2027-06-01', end:'2027-06-30', title:'Apertura/cierre sistema – 1er Parcial (Anual)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del primer parcial (sistema anual).', group:'actividades', type:'period' },
+  { start:'2027-08-09', end:'2027-08-20', title:'Apertura/cierre sistema – 2do Parcial (Anual)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del segundo parcial (sistema anual).', group:'actividades', type:'period' },
+  { start:'2027-11-22', end:'2027-12-17', title:'Apertura/cierre sistema – 3er Parcial y Finales (Anual)', desc:'Apertura y cierre del Sistema Informático para subir calificaciones del tercer parcial, finales y 2da instancia (sistema anual).', group:'actividades', type:'period' },
+  { start:'2027-04-02', title:'Cronograma Viajes Prácticas de Campo (1/2027)', desc:'Presentación de la programación del Cronograma de Viajes de Prácticas de Campo (sistema anual y semestral 1/2027).', group:'actividades', type:'deadline' },
+  { start:'2027-08-30', title:'Cronograma Viajes Prácticas de Campo (2/2027)', desc:'Presentación de la programación del Cronograma de Viajes de Prácticas de Campo (sistema semestral 2/2027).', group:'actividades', type:'deadline' },
+  { start:'2027-02-19', title:'Curso de Temporada - Verano (resultados)', desc:'Fecha límite de entrega de resultados del Curso de Temporada - Verano.', group:'actividades', type:'deadline' },
+  { start:'2027-03-19', title:'Primera Mesa de Examen', desc:'Fecha límite de entrega de resultados de la Primera Mesa de Examen.', group:'actividades', type:'deadline' },
+  { start:'2027-08-20', title:'Segunda Mesa de Examen', desc:'Fecha límite de entrega de resultados de la Segunda Mesa de Examen.', group:'actividades', type:'deadline' },
+  { start:'2027-07-05', end:'2027-07-09', title:'Entrega Planillas Calificaciones 1/2027', desc:'Entrega de Planillas de Calificaciones del primer semestre.', group:'actividades', type:'period' },
+  { start:'2027-12-13', end:'2027-12-17', title:'Entrega Planillas Calificaciones Anual y 2/2027', desc:'Entrega de Planillas de Calificaciones del sistema anual y del segundo semestre.', group:'actividades', type:'period' },
+  { start:'2027-09-14', end:'2027-09-16', title:'Feria Académica y Cultural 2027', desc:'Feria Académica y Cultural de la UATF.', group:'actividades', type:'period', allDays:true },
+  { start:'2027-10-14', title:'Aniversario UATF', desc:'Acto Académico y desfile en conmemoración al Aniversario de Fundación de la Universidad Autónoma "Tomás Frías".', group:'actividades', type:'single' },
+
+  // --- ESTUDIANTES (Verde) ---
+  { start:'2027-02-22', end:'2027-07-09', title:'Primer semestre 2027', desc:'Desarrollo del primer semestre y sistema anual.', group:'student', type:'period' },
+  { start:'2027-08-02', end:'2027-12-17', title:'Segundo semestre 2027', desc:'Desarrollo del segundo semestre.', group:'student', type:'period' },
+  { start:'2027-12-17', title:'Fin de actividades 2027', desc:'Finalización de actividades académicas de la gestión.', group:'student', type:'single' },
+
+  // --- RECESOS (Azul Marino) ---
+  { start:'2027-07-12', end:'2027-07-23', title:'Receso de invierno', desc:'Receso universitario de invierno (2 semanas).', group:'recesos', type:'period' },
+  { start:'2027-12-20', end:'2028-01-07', title:'Receso de fin de gestión', desc:'Receso universitario de fin de gestión (3 semanas).', group:'recesos', type:'period' },
+  { start:'2027-07-26', title:'Retorno actividades administrativas', desc:'Retorno a actividades administrativas después del receso de invierno.', group:'recesos', type:'single' },
+  { start:'2028-01-10', title:'Retorno a actividades tras receso de fin de gestión', desc:'Retorno a actividades después del receso de fin de gestión.', group:'recesos', type:'single' },
+
+  // --- FERIADOS (Rojo) ---
+  { start:'2027-01-01', title:'Feriado — Año Nuevo', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-01-22', title:'Feriado — Estado Plurinacional', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-02-08', end:'2027-02-09', title:'Feriado — Carnaval', desc:'Días feriados por Carnaval.', group:'feriados', type:'period' },
+  { start:'2027-03-26', title:'Feriado — Viernes Santo', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-05-01', title:'Feriado — Día del Trabajo', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-05-27', title:'Feriado — Corpus Christi', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-06-06', title:'Día del Docente Universitario', desc:'Día conmemorativo.', group:'feriados', type:'single' },
+  { start:'2027-06-21', title:'Feriado — Año Nuevo Aymara', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-07-18', title:'Día del Trabajador Universitario', desc:'Día conmemorativo.', group:'feriados', type:'single' },
+  { start:'2027-07-25', title:'Día de la Autonomía Universitaria', desc:'Día conmemorativo.', group:'feriados', type:'single' },
+  { start:'2027-08-06', title:'Feriado — Independencia', desc:'Día feriado nacional.', group:'feriados', type:'single' },
+  { start:'2027-09-21', title:'Día del Estudiante Universitario', desc:'Día conmemorativo.', group:'feriados', type:'single' },
+  { start:'2027-10-15', title:'Feriado — Fundación UATF', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-11-02', title:'Feriado — Todos los Difuntos', desc:'Día feriado.', group:'feriados', type:'single' },
+  { start:'2027-11-10', title:'Feriado — Gesta Libertaria', desc:'Día feriado departamental.', group:'feriados', type:'single' },
+  { start:'2027-12-25', title:'Feriado — Navidad', desc:'Día feriado.', group:'feriados', type:'single' }
+];
+
+/* ============================================================
+   CONFIGURACIÓN DE LAS PREGUNTAS FRECUENTES (FAQ)
+   ============================================================ */
+const FAQ_CONFIG = [
+  {
+    id: 'clases',
+    label: '¿Cuándo empiezan las clases?',
+    subtitle: 'Inicio de clases · Gestión 2027',
+    items: [
+      { title: 'Primer semestre y sistema anual', group: 'student',
+        time: { ev: 'Primer semestre 2027', only: 'start' },
+        note: 'Inicio de las actividades académicas de la gestión 2027.' },
+      { title: 'Segundo semestre', group: 'student',
+        time: { ev: 'Segundo semestre 2027', only: 'start' },
+        note: 'Las clases se reanudan después del receso de invierno.' }
+    ]
+  },
+  {
+    id: 'matricula',
+    label: '¿Cuándo puedo matricularme?',
+    subtitle: 'Venta de matrícula universitaria',
+    items: [
+      { title: 'Periodo 1/2027', group: 'matriculas', lines: [
+        { label: 'Venta de matrícula', ev: 'Venta de matrícula universitaria 1/2027' },
+        { label: 'Ampliada (+50%)', ev: 'Matrícula ampliada 1/2027 (+50%)' },
+        { label: 'Ampliada (+100%)', ev: 'Matrícula ampliada 1/2027 (+100%)' }
+      ] },
+      { title: 'Periodo 2/2027', group: 'matriculas', lines: [
+        { label: 'Venta de matrícula', ev: 'Venta de matrícula universitaria 2/2027' },
+        { label: 'Ampliada (+50%)', ev: 'Matrícula ampliada 2/2027 (+50%)' },
+        { label: 'Ampliada (+100%)', ev: 'Matrícula ampliada 2/2027 (+100%)' }
+      ] }
+    ]
+  },
+  {
+    id: 'beca',
+    label: '¿Cuándo puedo postular a una beca?',
+    subtitle: 'Convocatorias y postulaciones de becas',
+    items: [
+      { title: 'Beca Alimentación e Internado', group: 'becas', lines: [
+        { label: 'Convocatoria', ev: 'Convocatoria Beca Alimentación e Internado' },
+        { label: 'Recepción de solicitudes', ev: 'Recepción solicitudes Beca Alimentación e Internado' }
+      ] },
+      { title: 'Becas Auxiliar de Docencia, Investigación, Trabajo y Graduación', group: 'becas', lines: [
+        { label: 'Convocatoria', ev: 'Convocatorias Becas: Auxiliar de Docencia, Investigación, Trabajo y Graduación' },
+        { label: 'Presentación de solicitudes', ev: 'Presentación solicitudes Becas Auxiliar de Docencia, Investigación, Trabajo y Graduación' }
+      ] },
+      { title: 'Plazas vacantes (segundo semestre)', group: 'becas', lines: [
+        { label: 'Convocatoria', ev: 'Convocatoria plazas vacantes becas' }
+      ] }
+    ]
+  },
+  {
+    id: 'vacaciones',
+    label: '¿Cuándo tenemos vacaciones?',
+    subtitle: 'Recesos universitarios',
+    items: [
+      { title: 'Receso de invierno', group: 'recesos',
+        time: { ev: 'Receso de invierno' },
+        note: 'Duración: 2 semanas.',
+        lines: [
+          { label: 'Retorno administrativo', ev: 'Retorno actividades administrativas', only: 'start' },
+          { label: 'Reinicio de clases', ev: 'Segundo semestre 2027', only: 'start' }
+        ] },
+      { title: 'Receso de fin de gestión', group: 'recesos',
+        time: { ev: 'Receso de fin de gestión' },
+        note: 'Duración: 3 semanas.' }
+    ]
+  },
+  {
+    id: 'final',
+    label: '¿Cuándo finalizan las clases?',
+    subtitle: 'Fin de clases · Gestión 2027',
+    items: [
+      { title: 'Primer semestre', group: 'student',
+        time: { ev: 'Primer semestre 2027', only: 'end' },
+        note: 'Finalización de las clases del primer semestre.' },
+      { title: 'Segundo semestre y sistema anual', group: 'student',
+        time: { ev: 'Segundo semestre 2027', only: 'end' },
+        note: 'Finalización de las actividades académicas de la gestión 2027.' }
+    ]
+  },
+  {
+    id: 'admision',
+    label: '¿Cuáles son las fechas de admisión?',
+    subtitle: 'Admisión estudiantil 2027',
+    items: [
+      { title: 'Prueba de Suficiencia Académica · 1er semestre y sistema anual', group: 'admision', lines: [
+        { label: '1ra convocatoria · inscripciones', ev: 'Inscripciones 1ra PSA (1er semestre)',
+          also: { label: 'prueba', ev: 'Aplicación 1ra PSA (1er semestre)' } },
+        { label: '2da convocatoria · inscripciones', ev: 'Inscripciones 2da PSA (1er semestre)',
+          also: { label: 'prueba', ev: 'Aplicación 2da PSA (1er semestre)' } }
+      ] },
+      { title: 'Prueba de Suficiencia Académica · 2do semestre', group: 'admision', lines: [
+        { label: '1ra convocatoria · inscripciones', ev: 'Inscripciones 1ra PSA (2do semestre)',
+          also: { label: 'prueba', ev: 'Aplicación 1ra PSA (2do semestre)' } },
+        { label: '2da convocatoria · inscripciones', ev: 'Inscripciones 2da PSA (2do semestre)',
+          also: { label: 'prueba', ev: 'Aplicación 2da PSA (2do semestre)' } }
+      ] },
+      { title: 'Curso Preuniversitario', group: 'admision', lines: [
+        { label: 'Inscripciones', ev: 'Inscripciones Curso Preuniversitario' },
+        { label: 'Desarrollo del curso', ev: 'Desarrollo Curso Preuniversitario' },
+        { label: 'Resultados', ev: 'Presentación de Resultados Curso Preuniversitario' }
+      ] },
+      { title: 'Admisión especial', group: 'admision', lines: [
+        { label: 'Periodo 1/2027 · recepción de folders', ev: 'Recepción folders Admisión Especial 1/2027' },
+        { label: 'Periodo 2/2027 · recepción de folders', ev: 'Recepción folders Admisión Especial 2/2027' }
+      ] }
+    ]
+  }
+];
+
+/* ============================================================
+   UTILIDADES Y ESTADO
+   ============================================================ */
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DOW = ['L','M','M','J','V','S','D'];
+
+function toDate(str){ const [y,m,d]=str.split('-').map(Number); return new Date(y,m-1,d); }
+function isoDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmtRange(start,end){
+  const s = toDate(start), e = end ? toDate(end) : null;
+  const sStr = `${s.getDate()} ${MONTHS[s.getMonth()]} ${s.getFullYear()}`;
+  if(!e) return sStr;
+  if(isoDate(s)===isoDate(e)) return sStr;
+  const eStr = `${e.getDate()} ${MONTHS[e.getMonth()]} ${e.getFullYear()}`;
+  return `Del ${sStr} al ${eStr}`;
+}
+function fmtFullDate(iso){
+  const d = toDate(iso);
+  return `${d.getDate()} de ${MONTHS[d.getMonth()]} de ${d.getFullYear()}`;
+}
+
+const state = { currentMonth: 0, currentYear: 2027, selectedDate: null, activeFilter: 'all' };
+
+function getEventsForDay(iso) {
+  return EVENTS.filter(ev => {
+    if (state.activeFilter !== 'all' && ev.group !== state.activeFilter) return false;
+    if (ev.type === 'period') {
+      return iso === ev.start || iso === ev.end || (ev.allDays && iso > ev.start && iso < ev.end);
+    } else {
+      return iso === ev.start;
+    }
+  });
+}
+
+/* ============================================================
+   NAVEGACIÓN Y UI
+   ============================================================ */
+const app = document.getElementById('app');
+const sidebar = document.getElementById('sidebar');
+const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+const menuBtn = document.getElementById('menuBtn');
+const collapseBtn = document.getElementById('collapseBtn');
+const collapseLabel = document.getElementById('collapseLabel');
+
+function navigate(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id === 'view-'+view));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active', l.dataset.nav === view));
+  sidebar.classList.remove('open');
+  sidebarBackdrop.classList.remove('open');
+  if(menuBtn) menuBtn.setAttribute('aria-expanded','false');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-nav]').forEach(el=>{
+  el.addEventListener('click', (e)=>{ e.preventDefault(); navigate(el.dataset.nav); });
+});
+
+menuBtn.addEventListener('click', ()=>{
+  const open = sidebar.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  sidebarBackdrop.classList.toggle('open', open);
+});
+sidebarBackdrop.addEventListener('click', ()=>{
+  sidebar.classList.remove('open');
+  sidebarBackdrop.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded','false');
+});
+
+collapseBtn.addEventListener('click', ()=>{
+  const collapsed = app.classList.toggle('collapsed');
+  collapseLabel.textContent = collapsed ? 'Abrir menú' : 'Cerrar menú';
+});
+
+const hour = new Date().getHours();
+const greetingEl = document.getElementById('greeting');
+if (hour < 12) greetingEl.textContent = '¡Buenos días! · Gestión 2027';
+else if (hour < 19) greetingEl.textContent = '¡Buenas tardes! · Gestión 2027';
+else greetingEl.textContent = '¡Buenas noches! · Gestión 2027';
+
+/* ============================================================
+   RENDERIZADO DE PREGUNTAS FRECUENTES (FAQ)
+   ============================================================ */
+const faqGrid = document.getElementById('faqGrid');
+
+FAQ_CONFIG.forEach(faq => {
+  const btn = document.createElement('button');
+  btn.className = 'faq-btn';
+  btn.innerHTML = `
+    ${faq.label}
+    <div class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+  `;
+  
+  // Todas las preguntas abren una ventana emergente; ninguna cambia de sección.
+  btn.addEventListener('click', () => showFaqModal(faq));
+  
+  faqGrid.appendChild(btn);
+});
+
+const FAQ_BORDER = {
+  student: 'var(--navy)', becas: 'var(--sky)', matriculas: 'var(--yellow)',
+  feriados: 'var(--red)', staff: 'var(--navy-2)', tramites: 'var(--purple)',
+  actividades: 'var(--teal)', admision: 'var(--maroon)', recesos: 'var(--navy)'
+};
+
+// Las fechas se leen directamente de EVENTS (datos del calendario).
+function faqDate(ref) {
+  const ev = EVENTS.find(e => e.title === ref.ev);
+  if (!ev) return '';
+  if (ref.only === 'start') return fmtRange(ev.start);
+  if (ref.only === 'end') return fmtRange(ev.end || ev.start);
+  return fmtRange(ev.start, ev.end);
+}
+
+function showFaqModal(faq) {
+  modalTitle.textContent = faq.label;
+  modalDate.textContent = faq.subtitle || 'Calendario Académico 2027';
+  
+  let html = '';
+  faq.items.forEach(item => {
+    const color = FAQ_BORDER[item.group] || 'var(--navy)';
+    let inner = `<h4>${item.title}</h4>`;
+    if (item.time) inner += `<span class="ma-time">${faqDate(item.time)}</span>`;
+    if (item.note) inner += `<p>${item.note}</p>`;
+    if (item.lines) {
+      inner += '<p>' + item.lines.map(l => {
+        let t = `<strong style="color:var(--navy)">${l.label}:</strong> ${faqDate(l)}`;
+        if (l.also) t += ` · <strong style="color:var(--navy)">${l.also.label}:</strong> ${faqDate(l.also)}`;
+        return t;
+      }).join('<br>') + '</p>';
+    }
+    html += `<div class="modal-act-item" style="border-left-color:${color}">${inner}</div>`;
+  });
+  
+  modalBody.innerHTML = html;
+  modalBody.scrollTop = 0;
+  activityModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+/* ============================================================
+   CALENDARIO
+   ============================================================ */
+const calGrid = document.getElementById('calGrid');
+const calMonthLabel = document.getElementById('calMonthLabel');
+
+function renderCalendar(){
+  const { currentYear:y, currentMonth:m } = state;
+  calMonthLabel.textContent = `${MONTHS[m]} ${y}`;
+
+  const first = new Date(y, m, 1);
+  const startDay = (first.getDay()+6)%7;
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const todayIso = isoDate(new Date());
+
+  let html = DOW.map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<startDay;i++) html += `<div class="cal-day empty"></div>`;
+
+  for(let d=1; d<=daysInMonth; d++){
+    const iso = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const date = new Date(y, m, d);
+    const dow = date.getDay();
+    const isWeekend = (dow===0 || dow===6);
+    
+    let evs = getEventsForDay(iso);
+    const groups = [...new Set(evs.map(e=>e.group))];
+    let primaryGroup = groups[0];
+
+    const classes = ['cal-day'];
+    if(isWeekend) classes.push('weekend');
+    if(iso===todayIso) classes.push('today');
+    if(iso===state.selectedDate) classes.push('selected');
+    
+    if(primaryGroup) {
+      if(primaryGroup === 'student') classes.push('bg-student');
+      else if(primaryGroup === 'becas') classes.push('bg-becas');
+      else if(primaryGroup === 'matriculas') classes.push('bg-matriculas');
+      else if(primaryGroup === 'feriados') classes.push('bg-feriados');
+      else if(primaryGroup === 'tramites') classes.push('bg-tramites');
+      else if(primaryGroup === 'actividades') classes.push('bg-actividades');
+      else if(primaryGroup === 'admision') classes.push('bg-admision');
+      else classes.push('bg-other');
+    }
+
+    let indicatorsHtml = '';
+    if(groups.length > 0){
+      const uniqueGroups = groups.slice(0, 5);
+      indicatorsHtml = `<div class="indicators">${uniqueGroups.map(g=>`<span class="ind-bar c-${g}"></span>`).join('')}</div>`;
+    }
+
+    html += `<button class="${classes.join(' ')}" data-date="${iso}" aria-label="${fmtFullDate(iso)}">
+      <span class="num">${d}</span>
+      ${indicatorsHtml}
+    </button>`;
+  }
+  calGrid.innerHTML = html;
+
+  calGrid.querySelectorAll('.cal-day:not(.empty)').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      state.selectedDate = btn.dataset.date;
+      calGrid.querySelectorAll('.cal-day.selected').forEach(el=>el.classList.remove('selected'));
+      btn.classList.add('selected');
+      openModal(btn.dataset.date);
+    });
+  });
+}
+
+document.getElementById('prevMonth').addEventListener('click', ()=>{
+  state.currentMonth--; if(state.currentMonth<0){state.currentMonth=11; state.currentYear--;}
+  state.selectedDate = null; renderCalendar();
+});
+document.getElementById('nextMonth').addEventListener('click', ()=>{
+  state.currentMonth++; if(state.currentMonth>11){state.currentMonth=0; state.currentYear++;}
+  state.selectedDate = null; renderCalendar();
+});
+
+document.querySelectorAll('.chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    state.activeFilter = chip.dataset.filter;
+    renderCalendar();
+  });
+});
+
+/* ============================================================
+   MODAL (Ventana emergente de actividades)
+   ============================================================ */
+const activityModal = document.getElementById('activityModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDate = document.getElementById('modalDate');
+const modalBody = document.getElementById('modalBody');
+const modalClose = document.getElementById('modalClose');
+
+const GROUP_NAMES = {
+  student: 'Estudiantes',
+  becas: 'Becas',
+  matriculas: 'Matrículas',
+  feriados: 'Feriados',
+  admision: 'Admisión',
+  recesos: 'Recesos',
+  staff: 'Docentes y administrativos',
+  tramites: 'Trámites',
+  actividades: 'Actividades',
+  other: 'General'
+};
+
+function openModal(iso) {
+  const evs = getEventsForDay(iso);
+  
+  modalTitle.textContent = "Actividades";
+  modalDate.textContent = fmtFullDate(iso);
+  
+  let html = '';
+  
+  if (evs.length === 0) {
+    html += `<p style="text-align:center;color:var(--text-soft);padding:1rem">No hay actividades registradas para este día.</p>`;
+  } else {
+    html += evs.map(ev => {
+      let title = ev.title;
+      let timeStr = fmtRange(ev.start, ev.end);
+      
+      if (ev.type === 'period') {
+        if (iso === ev.start && iso === ev.end) {
+           title = `${ev.title}`;
+        } else if (iso === ev.start) {
+           title = `Inicio: ${ev.title}`;
+        } else if (iso === ev.end) {
+           title = `Finalización: ${ev.title}`;
+        }
+      }
+      
+      let borderColor = 'var(--navy)';
+      if (ev.group === 'student') borderColor = 'var(--green)';
+      else if (ev.group === 'becas') borderColor = 'var(--sky)';
+      else if (ev.group === 'matriculas') borderColor = 'var(--yellow)';
+      else if (ev.group === 'feriados') borderColor = 'var(--red)';
+      else if (ev.group === 'staff') borderColor = 'var(--navy-2)';
+      else if (ev.group === 'tramites') borderColor = 'var(--purple)';
+      else if (ev.group === 'actividades') borderColor = 'var(--teal)';
+      else if (ev.group === 'admision') borderColor = 'var(--maroon)';
+      
+      return `
+      <div class="modal-act-item" style="border-left-color:${borderColor}">
+        <span class="ma-cat c-${ev.group}">${GROUP_NAMES[ev.group] || ev.group}</span>
+        <h4>${title}</h4>
+        <span class="ma-time">${timeStr}</span>
+        <p>${ev.desc}</p>
+      </div>
+    `}).join('');
+  }
+  
+  modalBody.innerHTML = html;
+  activityModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  activityModal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+modalClose.addEventListener('click', closeModal);
+activityModal.addEventListener('click', (e) => {
+  if (e.target === activityModal) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && activityModal.classList.contains('open')) closeModal();
+});
+
+/* ============================================================
+   INICIALIZACIÓN Y CARRUSEL
+   ============================================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  const headerLogo = document.getElementById('headerLogo');
+  if (CONFIG_IMAGENES.logo) {
+    headerLogo.innerHTML = `<img src="${CONFIG_IMAGENES.logo}" alt="Escudo UATF" onerror="this.style.display='none';this.parentElement.textContent='U';">`;
+  }
+
+  const welcomeHeroImg = document.getElementById('welcomeHeroImg');
+  if (CONFIG_IMAGENES.hero) {
+    welcomeHeroImg.style.backgroundImage = `url('${CONFIG_IMAGENES.hero}')`;
+  }
+
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  let currentSlide = 0;
+
+  if (CONFIG_IMAGENES.carrusel && CONFIG_IMAGENES.carrusel.length > 0) {
+    track.innerHTML = CONFIG_IMAGENES.carrusel.map(img => 
+      `<div class="carousel-slide" style="background-image:url('${img}')"></div>`
+    ).join('');
+    
+    dotsContainer.innerHTML = CONFIG_IMAGENES.carrusel.map((_, i) => 
+      `<button class="carousel-dot ${i === 0 ? 'active' : ''}" data-index="${i}" aria-label="Ir a foto ${i+1}"></button>`
+    ).join('');
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    document.getElementById('carouselPrev').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + CONFIG_IMAGENES.carrusel.length) % CONFIG_IMAGENES.carrusel.length;
+      updateCarousel();
+    });
+    document.getElementById('carouselNext').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % CONFIG_IMAGENES.carrusel.length;
+      updateCarousel();
+    });
+
+    dotsContainer.querySelectorAll('.carousel-dot').forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        currentSlide = parseInt(e.target.dataset.index);
+        updateCarousel();
+      });
+    });
+  }
+});
+
+renderCalendar();
+
+/* ============================================================
+   SECCIONES ESPECÍFICAS
+   ============================================================ */
+function renderSection(containerId, catName, filterGroup) {
+  const evs = EVENTS.filter(e => e.group === filterGroup)
+    .sort((a,b) => a.start.localeCompare(b.start));
+  
+  let html = `<div class="info-block"><h3>${catName} <span class="tag-mini">2027</span></h3><ul class="info-list">`;
+  
+  if (evs.length === 0) {
+    html += `<li style="display:block;color:var(--text-soft)">No hay fechas registradas.</li>`;
+  } else {
+    evs.forEach(ev => {
+      html += `<li>
+        <div>
+          <span class="info-title">${ev.title}</span>
+          <span class="info-desc">${ev.desc}</span>
+        </div>
+        <time class="info-date">${fmtRange(ev.start, ev.end)}</time>
+      </li>`;
+    });
+  }
+  html += `</ul></div>`;
+  document.getElementById(containerId).innerHTML = html;
+}
+
+function renderSectionMultiple(containerId, catName, filterGroups) {
+  const evs = EVENTS.filter(e => filterGroups.includes(e.group))
+    .sort((a,b) => a.start.localeCompare(b.start));
+  
+  let html = `<div class="info-block"><h3>${catName} <span class="tag-mini">2027</span></h3><ul class="info-list">`;
+  
+  if (evs.length === 0) {
+    html += `<li style="display:block;color:var(--text-soft)">No hay fechas registradas.</li>`;
+  } else {
+    evs.forEach(ev => {
+      html += `<li>
+        <div>
+          <span class="info-title">${ev.title}</span>
+          <span class="info-desc">${ev.desc}</span>
+        </div>
+        <time class="info-date">${fmtRange(ev.start, ev.end)}</time>
+      </li>`;
+    });
+  }
+  html += `</ul></div>`;
+  document.getElementById(containerId).innerHTML = html;
+}
+
+renderSection('becasContent', 'Convocatorias y postulaciones', 'becas');
+renderSectionMultiple('matriculasContent', 'Venta de matrícula, programación y trámites', ['matriculas', 'tramites']);
+renderSection('admisionContent', 'Pruebas y cursos de admisión', 'admision');
+renderSection('actividadesContent', 'Actividades académicas y conmemorativas', 'actividades');
+</script>
+</body>
+</html>
